@@ -20,10 +20,10 @@ TachoViewer leest je digitale tachograafbestanden (`.ddd`) direct in je browser,
 **Wat krijg je?**
 
 - Activiteitentijdlijn (rijden/werk/beschikbaar/rust) per dag
-- Automatische controle van 17 regels uit Reg 561/2006, Dir 2002/15/EC en KB 17/10/2016
+- Automatische controle van rij-, rust- en werktijdregels uit Reg 561/2006, Dir 2002/15/EC en KB 17/10/2016
 - Belgische boetecalculator per overtreding (volgens KB 8/12/2024)
 - Detectie van nachtwerk (00:00-07:00) en nachtpremie (20:00-06:00)
-- 21-dagen download deadline waarschuwing (Belgische regel)
+- Belgische kaartdownloadtermijn niet beoordeeld: een activiteitsdatum is geen downloaddatum
 - Export naar PDF, Excel of CSV
 - Volledig gratis, geen account nodig
 
@@ -62,7 +62,7 @@ TachoViewer leest je digitale tachograafbestanden (`.ddd`) direct in je browser,
 **Belgian-specific (KB 17/10/2016):**
 - Night work 00:00-07:00 window (Art. 44)
 - Night premium detection 20:00-06:00 (PC 140.03)
-- 21-day driver card download deadline (Art. 34)
+- Driver card download deadline (Art. 34 §3) is not assessed; it requires evidence of the last download, not the last activity
 - Graduated fine calculator per KB 8/12/2024
 
 All violations classified MI/SI/VSI/MSI per Regulation 2016/403.

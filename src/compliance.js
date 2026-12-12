@@ -1342,49 +1342,6 @@ function checkBelgianNightPremium(days, violations) {
 }
 
 // ---------------------------------------------------------------------------
-// Rule 17 — Belgian download deadline (KB 17/10/2016 Art. 34)
-// Belgian driver card must be downloaded every 21 days (not EU 28).
-// ---------------------------------------------------------------------------
-
-function checkBelgianDownloadDeadline(days, violations) {
-  if (!days.length) return;
-
-  const sorted = [...days].sort((a, b) => a.date - b.date);
-  const lastDayDate = sorted[sorted.length - 1].date;
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const diffMs = today.getTime() - lastDayDate.getTime();
-  const diffDays = Math.floor(diffMs / 86400000);
-
-  if (diffDays <= 21) return;
-
-  const overdue = diffDays - 21;
-
-  let severity;
-  if (overdue > 14) {
-    // > 35 days total (overdue > 14 means diffDays > 35)
-    severity = "VSI";
-  } else if (overdue > 4) {
-    // 26-35 days total (overdue 5-14 means diffDays 26-35)
-    severity = "SI";
-  } else {
-    // 22-25 days total (overdue 1-4 means diffDays 22-25)
-    severity = "MI";
-  }
-
-  violations.push({
-    date: lastDayDate,
-    rule: "Belgian card download deadline",
-    description: `Driver card data is ${diffDays} days old (last day: ${lastDayDate.toISOString().slice(0, 10)}). Belgian limit is 21 days. ${overdue} days overdue.`,
-    actual: `${diffDays} days`,
-    limit: "21 days",
-    severity,
-    article: "Art. 34 KB 17/10/2016",
-  });
-}
-
-// ---------------------------------------------------------------------------
 // Belgian fine estimation (KB 8/12/2024)
 // Estimates Belgian fines for existing violations. Adds `estimatedFine` field.
 // ---------------------------------------------------------------------------
@@ -1503,13 +1460,6 @@ function estimateBelgianFine(violation) {
     return commencedHours * 110;
   }
 
-  if (rule.includes("Belgian card download")) {
-    // Fine based on severity tiers
-    if (severity === "VSI") return 440;
-    if (severity === "SI") return 220;
-    return 110;
-  }
-
   // --- Split break order ---
   if (rule === "Split break wrong order") {
     return 44;
@@ -1577,7 +1527,8 @@ function checkCompliance(days) {
   checkReducedWeeklyRestCompensation(sorted, violations);
   checkBelgianNightWork(sorted, violations);
   checkBelgianNightPremium(sorted, violations);
-  checkBelgianDownloadDeadline(sorted, violations);
+  // Art. 34 §3 uses the last download, not the last activity or control.
+  // No download history is supplied here; this check is intentionally not assessed.
 
   // Add Belgian fine estimates to all violations (must run after all checks)
   checkBelgianFineEstimate(violations);

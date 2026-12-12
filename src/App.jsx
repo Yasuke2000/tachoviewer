@@ -514,7 +514,7 @@ export default function App() {
             <div style={glassAccent(realViolations.length ? "#ef4444" : "#22c55e")}>
               <div className="card-label">Naleving</div>
               {realViolations.length === 0
-                ? <div className="card-value" style={{ color: "#22c55e" }}>Conform</div>
+                ? <div className="card-value" style={{ color: "#22c55e" }}>Geen vastgestelde overtredingen</div>
                 : <>
                     <div className="card-value" style={{ color: "#ef4444" }}>{realViolations.length} overtreding{realViolations.length !== 1 ? "en" : ""}</div>
                     <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 4 }}>
@@ -525,6 +525,11 @@ export default function App() {
                     {totalFine > 0 && <div style={{ fontSize: 11, color: "#f97316", marginTop: 6 }}>Geschatte boete: {totalFine.toLocaleString("nl-BE", { style: "currency", currency: "EUR" })}</div>}
                   </>
               }
+            </div>
+            <div style={glassAccent("#94a3b8")}>
+              <div className="card-label">Kaartdownloadtermijn</div>
+              <div className="card-value">Niet beoordeeld</div>
+              <div className="card-sub">TachoViewer heeft geen betrouwbare downloadhistoriek om de termijn te toetsen.</div>
             </div>
             {data.lastControl && <div style={glassAccent("#06b6d4")}>
               <div className="card-label">Laatste controle</div>
@@ -610,7 +615,7 @@ export default function App() {
             {violations.length === 0 ? (
               <div className="empty-state" style={{ color: "#22c55e" }}>
                 <svg width="40" height="40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                <div>Geen overtredingen — volledig conform</div>
+                <div>Geen overtredingen in de uitgevoerde controles</div>
               </div>
             ) : (
               <>
